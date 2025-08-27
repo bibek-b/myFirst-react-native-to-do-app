@@ -1,29 +1,37 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { Stack } from "expo-router";
+import { StyleSheet, Text } from "react-native";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        headerStyle: {},
+      }}
+    >
+      <Stack.Screen
+        name="index"
+        options={{
+          headerStyle: {
+            backgroundColor: "#2172f3ff",
+        },
+          headerShadowVisible: false,
+          headerTitle : () => (
+            <Text style={styles.titleText}>Todo List</Text>
+          )
+          
+        }}
+      />
+    </Stack>
   );
 }
+
+const styles = StyleSheet.create({
+    titleText : {
+        fontSize: 40,
+        marginTop: 10,
+        padding: 20,
+        fontWeight: 500,
+        color: "white",
+        textAlign: "center"
+    }
+})
